@@ -45,7 +45,7 @@ async function findHtmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
   for (const entry of entries) {
-    if ([".git", "node_modules", ".netlify"].includes(entry.name)) continue;
+    if ([".git", "node_modules", ".netlify"].includes(entry.name) || /^CODEX-HANDOFF-.*-source\.html$/.test(entry.name)) continue;
     const path = new URL(`${entry.name}${entry.isDirectory() ? "/" : ""}`, directory);
     if (entry.isDirectory()) files.push(...await findHtmlFiles(path));
     if (entry.isFile() && entry.name.endsWith(".html")) files.push(path);
